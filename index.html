@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OSS</title>
+<meta name="description" content="Samurai chess in pixel art, an ode to Battle Chess: every capture is a duel.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="OSS">
+<meta property="og:description" content="Samurai chess in pixel art, an ode to Battle Chess: every capture is a duel.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://saulofilho.github.io/oss-chess/media/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<h1 class="sr">OSS</h1>
+<header><button id="new">New game</button><button id="undo">Take back</button><button id="level"></button><button id="you"></button><button id="duels"></button><button id="sound"></button><p id="say" aria-live="polite"></p></header>
+<main id="table"></main>
+<dialog id="crown"><form method="dialog"><p>The pawn becomes a</p><button value="5">Queen</button><button value="4">Rook</button><button value="3">Bishop</button><button value="2">Knight</button></form></dialog>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Everybody</title><style>body{background:#000;margin:0}canvas{image-rendering:pixelated;display:block}</style>
+<script type="module">
+import { Paint } from '../src/paint.js'; import * as C from '../src/cast.js'; import * as Bo from '../src/board.js'; import { Game } from '../src/rules.js';
+const p = new Paint(), { out } = Bo.lay(false); document.body.append(p.c); p.c.style.width = '1200px';
+window.board = fen => { const g = new Game(fen); p.begin(); let n = 1; for (let s = 0; s < 120; s++) if (!(s & 0x88) && g.b[s]) { const k = Math.abs(g.b[s]), side = Math.sign(g.b[s]), [x, y, z] = Bo.spot((s & 7) + .5, (s >> 4) + .32); p.who(n++, { x, y, k: z, near: -(s >> 4) * 100, psi: side > 0 ? Math.PI : 0, team: side > 0 ? 'red' : 'blue' }); C.sculpt(p, k, { ...C.REST, ...C.HABIT[k] }); } p.bake(out); };
+window.row = (psi, k = 2, ex = {}) => { p.begin(); let n = 1; for (const [j, t] of ['red', 'blue'].entries()) for (let i = 1; i < 7; i++) { p.who(n++, { x: i * 72 - 14, y: 170 + j * 170, k: k, near: j * 100, psi: j ? psi : psi + (ex.d ?? 0), team: t }); C.sculpt(p, i, { ...C.REST, ...C.HABIT[i], ...ex }); } p.bake(out); };
+window.p = p; board('r1b1kb1r/ppp2ppp/2n2n2/3qp3/3P4/2N1BN2/PPP2PPP/R2QKB1R w KQkq - 0 1');
+</script>

@@ -1,0 +1,12 @@
+@font-face { font-family: Precinct; src: url(../fonts/precinct.woff); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #f4eccc; overscroll-behavior: none; }
+body { display: grid; grid-template-rows: auto 1fr; font: 16px/1.25 Precinct, monospace; color: #20202c; -webkit-font-smoothing: none; user-select: none; -webkit-user-select: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+header { display: flex; flex-wrap: wrap; align-items: center; padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); }
+button { font: inherit; color: #20202c; background: none; border: 0; min-height: 44px; padding: 3px 12px 0; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+button:hover:not(:disabled) { background: #981418; color: #fff4d8; } button:disabled { color: #a89c78; cursor: default; } :focus-visible { outline: 2px solid #981418; outline-offset: -2px; }
+#say { margin-left: auto; padding: 3px 12px 0; }
+#table { display: grid; place-content: center; min-height: 0; min-width: 0; overflow: hidden; } canvas { display: block; image-rendering: pixelated; touch-action: none; }
+dialog { margin: auto; background: #f4eccc; color: inherit; border: 2px solid #20202c; padding: 16px; } dialog::backdrop { background: #0008; } dialog p { padding: 0 12px 8px; }
+@media (max-width: 760px) { header { justify-content: center; } button { padding-inline: 8px; } #say { margin: 0; width: 100%; text-align: center; min-height: 24px; } #table { place-content: start center; } }
