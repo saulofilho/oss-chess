@@ -29,6 +29,10 @@ Full chess in the browser, and every capture is a duel. Both sides bow first.
 | Queen | a princess with a fan |
 | King | the shogun |
 
+## Install it
+
+OSS is an app: install it from the browser menu ("Install", or "Add to Home Screen" on a phone) and it opens in its own window, also without internet. `sw.js` lists the files it keeps; it is generated, and needs a rebuild when a file is added, renamed or removed.
+
 ## Run it locally
 
 No build and no dependencies, only a static server:
